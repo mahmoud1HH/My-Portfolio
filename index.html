@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mahmoud Mounouar | Professional Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -12,7 +15,10 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="#home" class="logo">MAHMOUAR Mahmoud</a>
-            <ul class="nav-links">
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+                <i data-lucide="menu"></i>
+            </button>
+            <ul class="nav-links" id="site-navigation">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -25,9 +31,9 @@
     <section id="home" class="hero section">
         <div class="hero-container container grid">
             <div class="home-social">
-                <a href="https://www.linkedin.com/in/mahmoud-mounouar-b0347b302/" class="social-icon"><i data-lucide="linkedin"></i></a>
-                <a href="#" class="social-icon"><i data-lucide="github"></i></a>
-                <a href="https://www.instagram.com/its_m0ud/" class="social-icon"><i data-lucide="instagram"></i></a>
+                <a href="https://www.linkedin.com/in/mahmoud-mounouar-b0347b302/" class="social-icon" aria-label="LinkedIn"><span class="social-mark" aria-hidden="true">in</span></a>
+                <a href="#" class="social-icon" aria-label="GitHub"><span class="social-mark" aria-hidden="true">gh</span></a>
+                <a href="https://www.instagram.com/its_m0ud/" class="social-icon" aria-label="Instagram"><span class="social-mark" aria-hidden="true">ig</span></a>
             </div>
             <div class="home-data">
                 <h1 class="home-title">Hi, I'm <br><span>Mahmoud</span></h1>
@@ -36,7 +42,6 @@
                    AI & Data-oriented Software Engineer passionate about building intelligent, scalable, and high-performance applications.
                     Specialized in <strong>Artificial Intelligence</strong>, <strong>Data Engineering</strong>, <strong>Full-Stack Development</strong>, and <strong>Software Architecture</strong>.
                     I focus on designing modern systems that combine data, algorithms, and clean engineering practices to deliver real-world impact.
-                </p>
                 </p>
                 <a href="#contact" class="btn-primary">Contact Me <i data-lucide="send"></i></a>
             </div>
@@ -385,19 +390,38 @@
                     <span class="footer-subtitle">AI & Data Specialist</span>
                 </div>
                 <div class="footer-socials">
-                    <a href="#"><i data-lucide="github"></i></a>
-                    <a href="https://www.instagram.com/its_m0ud/"><i data-lucide="instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/mahmoud-mounouar-b0347b302/"><i data-lucide="linkedin"></i></a>
+                    <a href="#" aria-label="GitHub"><span class="social-mark" aria-hidden="true">gh</span></a>
+                    <a href="https://www.instagram.com/its_m0ud/" aria-label="Instagram"><span class="social-mark" aria-hidden="true">ig</span></a>
+                    <a href="https://www.linkedin.com/in/mahmoud-mounouar-b0347b302/" aria-label="LinkedIn"><span class="social-mark" aria-hidden="true">in</span></a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <script>lucide.createIcons();</script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
     <script>
         lucide.createIcons();
+
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle.addEventListener('click', () => {
+            const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!isOpen));
+            navToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+            navLinks.classList.toggle('is-open', !isOpen);
+            navToggle.innerHTML = `<i data-lucide="${isOpen ? 'menu' : 'x'}"></i>`;
+            lucide.createIcons();
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('is-open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                navToggle.setAttribute('aria-label', 'Open navigation');
+                navToggle.innerHTML = '<i data-lucide="menu"></i>';
+                lucide.createIcons();
+            });
+        });
 
         const skillsContent = document.getElementsByClassName('skills__content'),
               skillsHeader = document.querySelectorAll('.skills__header')
@@ -405,7 +429,7 @@
         function toggleSkills() {
             let itemClass = this.parentNode.className
 
-            for(i = 0; i < skillsContent.length; i++) {
+            for(let i = 0; i < skillsContent.length; i++) {
                 skillsContent[i].className = 'skills__content skills__close'
             }
             if(itemClass === 'skills__content skills__close') {
